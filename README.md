@@ -20,17 +20,17 @@ Indicá la ruta al ejecutable `bin\jadx.bat`, no al ZIP.
 
 ## IA local con Ollama
 1. Instalá Ollama desde https://ollama.com/download/windows
-2. Descargá un modelo: `ollama pull qwen2.5-coder:1.5b` (ligero) o elegí `3b` / `7b` si tenés más RAM.
+2. Descargá el modelo liviano: `ollama pull qwen2.5-coder:0.5b` (o `qwen2.5-coder:1.5b` si tenés más RAM).
 3. Dejá Ollama ejecutándose. La app lista automáticamente los modelos instalados en un selector.
 
 Variables de entorno opcionales (definilas antes de `start.bat` o con `set` en la terminal):
 
 | Variable | Default | Para qué |
 |---|---|---|
-| `OLLAMA_MODEL` | `qwen2.5-coder:1.5b` | Modelo preseleccionado |
+| `OLLAMA_MODEL` | `qwen2.5-coder:0.5b` | Modelo preseleccionado |
 | `OLLAMA_HOST` | `127.0.0.1:11434` | Si Ollama corre en otro puerto/equipo |
 | `OLLAMA_NUM_CTX` | `8192` | Contexto en tokens; subilo si tu RAM lo permite |
-| `OLLAMA_TIMEOUT` | `300` | Segundos de espera por respuesta |
+| `OLLAMA_TIMEOUT` | `510` | Segundos de espera por respuesta |
 
 Comandos útiles: `ollama list` (instalados), `ollama ps` (cargados en memoria), `ollama stop <modelo>` (liberar RAM), `ollama rm <modelo>`.
 

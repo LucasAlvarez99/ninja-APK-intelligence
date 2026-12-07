@@ -145,7 +145,7 @@ def analyze_apk(apk_path, out_dir, jadx_path, progress):
 
 # ───────────────────────── Ollama ─────────────────────────
 
-DEFAULT_MODEL = "qwen2.5-coder:1.5b"
+DEFAULT_MODEL = "qwen2.5-coder:0.5b"
 SYSTEM_PROMPT = ("Sos un analista de software. Respondé en español. Basate exclusivamente en el informe "
                  "proporcionado, citá rutas y fragmentos cuando existan, distinguí hechos de hipótesis y "
                  "reconocé límites. No des instrucciones para falsificar compras, alterar saldos de cuentas, "
@@ -204,7 +204,7 @@ def ask_ollama(report, question, model=None):
                                  data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=int(os.environ.get("OLLAMA_TIMEOUT", "300"))) as response:
+        with urllib.request.urlopen(req, timeout=int(os.environ.get("OLLAMA_TIMEOUT", "510"))) as response:
             data = json.loads(response.read().decode())
             return data.get("message", {}).get("content") or "La IA no devolvió texto."
     except urllib.error.HTTPError as e:

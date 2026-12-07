@@ -10,9 +10,25 @@ UPLOADS.mkdir(exist_ok=True)
 REPORTS.mkdir(exist_ok=True)
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 250 * 1024 * 1024
+MAX_MB = int(os.environ.get("MAX_UPLOAD_MB", "2048"))
+app.config["MAX_CONTENT_LENGTH"] = MAX_MB * 1024 * 1024
 jobs = {}
 lock = threading.Lock()
+
+@app.errorhandler(413)
+def too_large(_e):
+    return jsonify(error=f"El APK supera el máximo de {MAX_MB} MB. Subí MAX_UPLOAD_MB (ej.: set MAX_UPLOAD_MB=4096) y reiniciá."), 413
+
+
+@app.errorhandler(500)
+def server_error(_e):
+    return jsonify(error="Error interno del servidor. Revisá la consola de start.bat."), 500
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return "", 204
+
 
 @app.get("/")
 def index():
@@ -63,8 +79,6 @@ def status(job_id):
 
 
 @app.get("/api/ollama")
-@app.get("/api/ollama-status")
-@app.get("/api/models")
 def ollama_status():
     models, err = ollama_models()
     return jsonify(ok=err is None, host=ollama_base(), models=models, error=err,
