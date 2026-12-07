@@ -1,1 +1,2 @@
 Flask>=3.0,<4.0
+androguard>=4.1,<5.0

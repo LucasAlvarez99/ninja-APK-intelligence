@@ -10,13 +10,13 @@
 <section class="hero"><div><p class="eyebrow">STATIC APK ANALYSIS</p><h2>Entendé qué hay<br>adentro de tu APK.</h2><p class="muted">Escaneo de código y recursos, clasificación de hallazgos y consultas a una IA local.</p></div><div class="heroicon">⌘</div></section>
 <section class="panel">
 <h3>1. Analizar APK</h3><form id="scanForm">
-<label class="drop"><input type="file" name="apk" accept=".apk" required><strong>Seleccionar archivo APK</strong><span>El archivo se procesa en esta PC. Máximo 2 GB (configurable con MAX_UPLOAD_MB).</span></label>
-<label class="field">Ruta a JADX (opcional)<input name="jadx_path" placeholder="Ej.: C:\Tools\jadx\bin\jadx.bat"><small>Si lo dejás vacío, se inspeccionarán recursos y textos; para analizar código Java, configurá JADX.</small></label>
-<button>Iniciar análisis</button></form><div id="progress" class="progress hidden"></div>
+<label class="drop"><input type="file" name="apk" id="apkFile" accept=".apk" required><strong>Seleccionar archivo APK</strong><span id="fileInfo">El archivo se procesa en esta PC. Máximo 2 GB (configurable con MAX_UPLOAD_MB).</span></label>
+<label class="field">Ruta a JADX (opcional)<input name="jadx_path" placeholder="Ej.: C:\Tools\jadx\bin\jadx.bat"><small>Sin JADX se interpretan igual el manifiesto, la firma y los strings del código (DEX). Con JADX además se lee el código Java/Kotlin.</small></label>
+<div class="row"><button id="startBtn">Iniciar análisis</button><button type="button" id="cancelBtn" class="secondary hidden">Cancelar</button></div></form><div id="progress" class="progress hidden"></div>
 </section>
 <section id="results" class="panel hidden">
-<div class="sectionhead"><h3>2. Resultados</h3><a id="download" class="link">Descargar JSON</a></div>
-<div id="stats" class="stats"></div><p id="statusMessage" class="muted"></p><div id="findings"></div>
+<div class="sectionhead"><h3 id="resultTitle">2. Resultados</h3><a id="download" class="link">Descargar JSON</a></div>
+<nav id="tabs" class="tabs"></nav><div id="tabBody"></div>
 </section>
 <section id="assistant" class="panel hidden">
 <h3>3. Consultar IA local</h3><p class="muted">Requiere Ollama instalado y un modelo descargado.</p>
