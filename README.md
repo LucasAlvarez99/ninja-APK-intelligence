@@ -19,11 +19,20 @@ Descargá JADX desde su repositorio oficial de GitHub: https://github.com/skylot
 Indicá la ruta al ejecutable `bin\jadx.bat`, no al ZIP.
 
 ## IA local con Ollama
-Instalá Ollama desde https://ollama.com/download/windows
-Abrí una terminal y ejecutá:
-`ollama pull qwen2.5-coder:7b`
-Dejá Ollama ejecutándose. La aplicación consulta `http://127.0.0.1:11434`.
-Si tu PC tiene poca RAM, elegí un modelo local más pequeño y configurá la variable `OLLAMA_MODEL`.
+1. Instalá Ollama desde https://ollama.com/download/windows
+2. Descargá un modelo: `ollama pull qwen2.5-coder:1.5b` (ligero) o elegí `3b` / `7b` si tenés más RAM.
+3. Dejá Ollama ejecutándose. La app lista automáticamente los modelos instalados en un selector.
+
+Variables de entorno opcionales (definilas antes de `start.bat` o con `set` en la terminal):
+
+| Variable | Default | Para qué |
+|---|---|---|
+| `OLLAMA_MODEL` | `qwen2.5-coder:1.5b` | Modelo preseleccionado |
+| `OLLAMA_HOST` | `127.0.0.1:11434` | Si Ollama corre en otro puerto/equipo |
+| `OLLAMA_NUM_CTX` | `8192` | Contexto en tokens; subilo si tu RAM lo permite |
+| `OLLAMA_TIMEOUT` | `300` | Segundos de espera por respuesta |
+
+Comandos útiles: `ollama list` (instalados), `ollama ps` (cargados en memoria), `ollama stop <modelo>` (liberar RAM), `ollama rm <modelo>`.
 
 ## Privacidad y límites
 - El servidor web escucha únicamente en 127.0.0.1.

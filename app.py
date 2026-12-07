@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, jsonify, send_file
 from pathlib import Path
-import json, os, uuid, threading
-from analyzer import analyze_apk, ask_ollama
+import json, os, re, uuid, threading, shutil
+from analyzer import analyze_apk, ask_ollama, ollama_models, ollama_base, DEFAULT_MODEL
 
 BASE = Path(__file__).resolve().parent
 UPLOADS = BASE / "uploads"
@@ -44,6 +44,10 @@ def start_analysis():
         except Exception as e:
             with lock:
                 jobs[job_id].update(status="error", stage="Error", error=str(e))
+        finally:
+            # El APK ya no se necesita: no dejar copias acumulándose en disco.
+            apk_path.unlink(missing_ok=True)
+            shutil.rmtree(REPORTS / job_id / "decoded", ignore_errors=True)
     threading.Thread(target=worker, daemon=True).start()
     return jsonify(job_id=job_id)
 
@@ -51,9 +55,20 @@ def start_analysis():
 def status(job_id):
     with lock:
         job = jobs.get(job_id)
+        if job and job["status"] != "done":
+            job = {k: v for k, v in job.items() if k != "report"}
     if not job:
         return jsonify(error="Análisis no encontrado."), 404
     return jsonify(job)
+
+
+@app.get("/api/ollama")
+@app.get("/api/ollama-status")
+@app.get("/api/models")
+def ollama_status():
+    models, err = ollama_models()
+    return jsonify(ok=err is None, host=ollama_base(), models=models, error=err,
+                   default=os.environ.get("OLLAMA_MODEL", DEFAULT_MODEL))
 
 @app.post("/api/ask/<job_id>")
 def ask(job_id):
@@ -61,17 +76,21 @@ def ask(job_id):
         job = jobs.get(job_id)
     if not job or job.get("status") != "done":
         return jsonify(error="Primero terminá el análisis."), 400
-    question = (request.json or {}).get("question", "").strip()
+    body = request.get_json(silent=True) or {}
+    question = str(body.get("question", "")).strip()
+    model = str(body.get("model", "")).strip() or None
     if not question:
         return jsonify(error="Escribí una pregunta."), 400
     try:
-        answer = ask_ollama(job["report"], question)
+        answer = ask_ollama(job["report"], question, model)
         return jsonify(answer=answer)
     except Exception as e:
         return jsonify(error=str(e)), 502
 
 @app.get("/api/report/<job_id>")
 def download_report(job_id):
+    if not re.fullmatch(r"[0-9a-f]{12}", job_id):
+        return jsonify(error="Identificador inválido."), 400
     p = REPORTS / job_id / "report.json"
     if not p.exists():
         return jsonify(error="Informe no disponible."), 404
