@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninja APK Intelligence</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">N</span><div><h1>Ninja APK Intelligence</h1><p>Analizador local de aplicaciones Android</p></div></div><span class="pill">● LOCAL</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">STATIC APK ANALYSIS</p><h2>Entendé qué hay<br>adentro de tu APK.</h2><p class="muted">Escaneo de código y recursos, clasificación de hallazgos y consultas a una IA local.</p></div><div class="heroicon">⌘</div></section>
+<section class="panel">
+<h3>1. Analizar APK</h3><form id="scanForm">
+<label class="drop"><input type="file" name="apk" accept=".apk" required><strong>Seleccionar archivo APK</strong><span>El archivo se procesa en esta PC. Máximo 250 MB.</span></label>
+<label class="field">Ruta a JADX (opcional)<input name="jadx_path" placeholder="Ej.: C:\Tools\jadx\bin\jadx.bat"><small>Si lo dejás vacío, se inspeccionarán recursos y textos; para analizar código Java, configurá JADX.</small></label>
+<button>Iniciar análisis</button></form><div id="progress" class="progress hidden"></div>
+</section>
+<section id="results" class="panel hidden">
+<div class="sectionhead"><h3>2. Resultados</h3><a id="download" class="link">Descargar JSON</a></div>
+<div id="stats" class="stats"></div><p id="statusMessage" class="muted"></p><div id="findings"></div>
+</section>
+<section id="assistant" class="panel hidden">
+<h3>3. Consultar IA local</h3><p class="muted">Requiere Ollama instalado y un modelo descargado.</p>
+<div class="ask"><input id="question" placeholder="Ej.: ¿Qué archivos parecen manejar recompensas?"><button id="askBtn">Consultar</button></div><div id="answer" class="answer"></div>
+</section>
+<footer>El análisis es de solo lectura. Los hallazgos no prueban vulnerabilidades ni permiten inferir que el saldo pueda modificarse.</footer>
+</main><script src="/static/app.js"></script></body></html>
