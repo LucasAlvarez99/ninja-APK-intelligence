@@ -1,12 +1,18 @@
 # Ninja APK Intelligence
 
-Analizador local y de solo lectura para APK Android. Interfaz web local con Flask; análisis estático mediante JADX opcional; consultas a un modelo local servido por Ollama.
+Analizador local y de solo lectura para APK Android. Interfaz web local con Flask; análisis estático con androguard (incluido) y JADX opcional; consultas a un modelo local servido por Ollama.
+
+## Qué analiza
+- **Manifiesto** (binario, interpretado): paquete, versión, SDK, permisos (sensibles resaltados), componentes y cuáles están expuestos, flags como `debuggable` o `allowBackup`.
+- **Firma**: esquemas v1/v2/v3 y certificado (sujeto, huella SHA-256, vigencia).
+- **Código**: todos los DEX (multidex), strings, SDKs conocidos (anuncios, analítica, pagos, motores), ofuscación estimada y bibliotecas nativas por arquitectura.
+- **Recursos**: XML binario decodificado a texto, `resources.arsc`, URLs y dominios.
+- **Reglas defensivas**: cada una con severidad, confianza, motivo ("por qué importa") y evidencia. Son indicios, no vulnerabilidades confirmadas. Los secretos encontrados se muestran **redactados**.
+- **JADX (opcional)**: además descompila Java/Kotlin para buscar en el código fuente.
 
 ## Requisitos
-- Windows 10/11
-- Python 3.10 o superior
-- JADX (opcional, recomendado para analizar código Java/Kotlin)
-- Ollama (opcional, para consultas con IA local)
+- Windows 10/11, Python 3.10 o superior
+- JADX (opcional) y Ollama (opcional)
 
 ## Inicio
 1. Extraé el ZIP en una carpeta, por ejemplo `C:\NinjaAPKIntelligence`.
@@ -37,11 +43,25 @@ Comandos útiles: `ollama list` (instalados), `ollama ps` (cargados en memoria),
 ## Privacidad y límites
 - El servidor web escucha únicamente en 127.0.0.1.
 - El APK se analiza localmente; no se sube a una API externa.
-- El modo sin JADX solo revisa recursos de texto incluidos en el APK.
+- Sin JADX se analizan manifiesto, firma, strings de los DEX y recursos; no hay código Java/Kotlin legible.
 - Los resultados son indicios. Una coincidencia con `gold`, `reward` o `recharge` no demuestra cómo se calcula o valida el saldo.
 - El proyecto no modifica APKs, no falsifica compras, no altera saldos ni automatiza peticiones a servidores.
 - Usá el analizador únicamente con APKs que tengas derecho a inspeccionar.
 - No ingreses contraseñas ni tokens del juego en la herramienta.
+
+## Límites, retención y logs
+- Protección contra APKs malformados: máximo de entradas, de archivos de texto extraídos y de tamaño total; se omiten rutas inseguras y ratios de compresión sospechosos, y **todo lo omitido se informa** en "Límites y avisos". Variables: `NINJA_MAX_ENTRIES`, `NINJA_MAX_TEXT_FILES`, `NINJA_MAX_TEXT_MB`.
+- `MAX_UPLOAD_MB` (2048), `MAX_JOBS` (1 análisis simultáneo; el resto queda en cola), `JADX_TIMEOUT` (900 s).
+- Se puede **cancelar** un análisis. El estado sobrevive a un reinicio y la página recupera el último resultado al recargar.
+- Retención: el APK subido y los archivos descompilados se borran al terminar; los informes (`reports/`) se borran a los `REPORT_RETENTION_DAYS` (30) días.
+- Logs en `logs/ninja.log` (sin datos sensibles).
+
+## Pruebas
+```
+pip install pytest
+python -m pytest tests
+```
+Opcional, para el test con un APK real: `set NINJA_TEST_APK=C:\ruta\a\un.apk`.
 
 ## Solución de problemas
 - `py` no se reconoce: instalá Python desde https://www.python.org/downloads/windows/ y activá "Add Python to PATH".
