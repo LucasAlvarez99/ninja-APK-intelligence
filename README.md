@@ -30,7 +30,7 @@ Variables de entorno opcionales (definilas antes de `start.bat` o con `set` en l
 | `OLLAMA_MODEL` | `qwen2.5-coder:0.5b` | Modelo preseleccionado |
 | `OLLAMA_HOST` | `127.0.0.1:11434` | Si Ollama corre en otro puerto/equipo |
 | `OLLAMA_NUM_CTX` | `8192` | Contexto en tokens; subilo si tu RAM lo permite |
-| `OLLAMA_TIMEOUT` | `510` | Segundos de espera por respuesta |
+| `OLLAMA_TIMEOUT` | `2550` | Segundos de espera por respuesta |
 
 Comandos útiles: `ollama list` (instalados), `ollama ps` (cargados en memoria), `ollama stop <modelo>` (liberar RAM), `ollama rm <modelo>`.
 

@@ -204,7 +204,7 @@ def ask_ollama(report, question, model=None):
                                  data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=int(os.environ.get("OLLAMA_TIMEOUT", "510"))) as response:
+        with urllib.request.urlopen(req, timeout=int(os.environ.get("OLLAMA_TIMEOUT", "2550"))) as response:
             data = json.loads(response.read().decode())
             return data.get("message", {}).get("content") or "La IA no devolvió texto."
     except urllib.error.HTTPError as e:
